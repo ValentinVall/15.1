@@ -1,0 +1,25 @@
+rule "Mark stack as deployed"
+when
+  System started
+then
+  DeploymentStatus.postUpdate("Stack deployed. Waiting for MQTT telemetry.")
+end
+
+rule "Recommend ventilation when climate drifts"
+when
+  Item GreenhouseTemperature changed or
+  Item GreenhouseHumidity changed
+then
+  if (GreenhouseTemperature.state != NULL && GreenhouseHumidity.state != NULL) {
+    val temp = (GreenhouseTemperature.state as DecimalType).doubleValue
+    val humidity = (GreenhouseHumidity.state as DecimalType).doubleValue
+
+    if (temp > 28 || humidity > 75) {
+      VentilationRecommended.sendCommand(ON)
+      DeploymentStatus.postUpdate("Ventilation suggested: temp=" + temp + ", humidity=" + humidity)
+    } else {
+      VentilationRecommended.sendCommand(OFF)
+      DeploymentStatus.postUpdate("Climate within limits: temp=" + temp + ", humidity=" + humidity)
+    }
+  }
+end

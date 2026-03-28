@@ -1,0 +1,73 @@
+- name: Deploy OpenHAB automation stack
+  hosts: openhab_hosts
+  become: true
+  vars:
+    project_root_local: "{{ playbook_dir }}/../.."
+  tasks:
+    - name: Install deployment packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose-plugin
+          - rsync
+          - cron
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker service is enabled
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Ensure deployment directory exists
+      ansible.builtin.file:
+        path: "{{ deploy_root }}"
+        state: directory
+        mode: "0755"
+
+    - name: Synchronize project files to target host
+      ansible.posix.synchronize:
+        src: "{{ project_root_local }}/"
+        dest: "{{ deploy_root }}/"
+        delete: true
+        recursive: true
+        rsync_opts:
+          - "--exclude=.git"
+          - "--exclude=.env"
+          - "--exclude=backups"
+      delegate_to: localhost
+
+    - name: Render deployment environment file
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/env.j2"
+        dest: "{{ deploy_root }}/.env"
+        mode: "0600"
+
+    - name: Ensure backup script is executable
+      ansible.builtin.file:
+        path: "{{ deploy_root }}/backup.sh"
+        mode: "0755"
+
+    - name: Ensure restore script is executable
+      ansible.builtin.file:
+        path: "{{ deploy_root }}/restore.sh"
+        mode: "0755"
+
+    - name: Pull container images
+      ansible.builtin.command: docker compose pull
+      args:
+        chdir: "{{ deploy_root }}"
+
+    - name: Start Docker Compose stack
+      ansible.builtin.command: docker compose up -d
+      args:
+        chdir: "{{ deploy_root }}"
+
+    - name: Schedule nightly backup
+      ansible.builtin.cron:
+        name: openhab automation backup
+        minute: "{{ backup_cron_minute }}"
+        hour: "{{ backup_cron_hour }}"
+        user: root
+        job: "cd {{ deploy_root }} && ./backup.sh >> /var/log/openhab-backup.log 2>&1"

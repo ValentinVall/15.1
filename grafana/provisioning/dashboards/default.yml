@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: openhab-automation
+    orgId: 1
+    folder: OpenHAB
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

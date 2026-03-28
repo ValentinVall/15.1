@@ -1,0 +1,13 @@
+.env
+userdata/
+backups/
+openhab/userdata/
+openhab/addons/
+grafana/data/
+influxdb/data/
+mosquitto/data/
+
+Thumbs.db
+desktop.ini
+
+*.log

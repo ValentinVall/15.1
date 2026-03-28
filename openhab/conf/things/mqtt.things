@@ -1,0 +1,7 @@
+Bridge mqtt:broker:greenhouse "Greenhouse MQTT Broker" [ host="mosquitto", port=1883, secure=false, clientID="openhab-automation-lab" ] {
+  Thing topic climate "Greenhouse Telemetry" {
+    Channels:
+      Type number : temperature "Temperature" [ stateTopic="greenhouse/telemetry/temperature" ]
+      Type number : humidity "Humidity" [ stateTopic="greenhouse/telemetry/humidity" ]
+  }
+}

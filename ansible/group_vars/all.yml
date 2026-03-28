@@ -1,0 +1,24 @@
+deploy_root: /opt/openhab-automation-lab
+backup_cron_minute: "0"
+backup_cron_hour: "2"
+
+env_timezone: Europe/Kyiv
+env_host_uid: 9001
+env_host_gid: 9001
+env_openhab_http_port: 8080
+env_openhab_https_port: 8443
+env_influxdb_port: 8086
+env_grafana_port: 3000
+env_mqtt_port: 1883
+
+env_influxdb_username: admin
+env_influxdb_password: ChangeMe123!
+env_influxdb_org: openhab-lab
+env_influxdb_bucket: telemetry
+env_influxdb_admin_token: replace-with-long-random-token
+env_influxdb_retention: 30d
+
+env_grafana_admin_user: admin
+env_grafana_admin_password: ChangeMe123!
+
+env_backup_retention_days: 7

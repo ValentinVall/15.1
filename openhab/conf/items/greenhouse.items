@@ -1,0 +1,4 @@
+Number GreenhouseTemperature "Temperature [%.1f C]" <temperature> { channel="mqtt:topic:greenhouse:climate:temperature" }
+Number GreenhouseHumidity "Humidity [%.1f %%]" <humidity> { channel="mqtt:topic:greenhouse:climate:humidity" }
+Switch VentilationRecommended "Ventilation recommended" <fan>
+String DeploymentStatus "Deployment status [%s]"

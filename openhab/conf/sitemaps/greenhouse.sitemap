@@ -1,0 +1,9 @@
+sitemap greenhouse label="OpenHAB Automation Lab"
+{
+  Frame label="Climate Overview" {
+    Text item=GreenhouseTemperature
+    Text item=GreenhouseHumidity
+    Switch item=VentilationRecommended mappings=[ON="Yes", OFF="No"]
+    Text item=DeploymentStatus
+  }
+}

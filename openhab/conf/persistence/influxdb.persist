@@ -1,0 +1,11 @@
+Strategies {
+  everyMinute : "0 * * * * ?"
+  everyHour : "0 0 * * * ?"
+  default = everyChange
+}
+
+Items {
+  GreenhouseTemperature : strategy = everyChange, everyMinute
+  GreenhouseHumidity : strategy = everyChange, everyMinute
+  DeploymentStatus : strategy = everyChange
+}

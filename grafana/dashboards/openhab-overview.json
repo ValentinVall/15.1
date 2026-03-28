@@ -1,0 +1,45 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "content": "# OpenHAB Deployment Automation\n\nThis dashboard is provisioned automatically.\n\nExpected MQTT topics:\n- greenhouse/telemetry/temperature\n- greenhouse/telemetry/humidity\n\nUse this board as the starting point for Flux panels built on the InfluxDB datasource.",
+        "mode": "markdown"
+      },
+      "title": "Stack Overview",
+      "type": "text"
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "openhab",
+    "automation",
+    "lab"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "OpenHAB Overview",
+  "version": 1,
+  "weekStart": ""
+}
